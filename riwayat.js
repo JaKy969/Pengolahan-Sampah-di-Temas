@@ -1,294 +1,138 @@
 // =========================
-// ELEMENT
-// =========================
-
-const riwayatContainer =
-    document.getElementById(
-        "riwayatContainer"
-    );
-
-const detailContainer =
-    document.getElementById(
-        "detailContainer"
-    );
-
-// =========================
 // RENDER RIWAYAT
 // =========================
 
 function renderRiwayat() {
-
+    const riwayatContainer = document.getElementById("riwayatContainer");
     if (!riwayatContainer) return;
 
-    const riwayat =
-        getRiwayat();
-
+    const riwayat = getRiwayat();
     riwayatContainer.innerHTML = "";
 
     if (riwayat.length === 0) {
-
         riwayatContainer.innerHTML = `
             <div class="riwayat-card">
                 <h3>Belum Ada Setoran</h3>
-                <p>
-                    Data setoran akan muncul di sini.
-                </p>
+                <p>Data setoran akan muncul di sini.</p>
             </div>
         `;
-
         return;
     }
 
-    riwayat.forEach(
-        (item, index) => {
+    riwayat.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "riwayat-card";
 
-            const card =
-                document.createElement(
-                    "div"
-                );
+        card.innerHTML = `
+            <h3>${item.berat} Kg</h3>
+            <p>${item.jenis}</p>
+            <p>${item.tanggal}</p>
+        `;
 
-            card.className =
-                "riwayat-card";
+        card.addEventListener("click", () => {
+            showDetail(item, index);
+        });
 
-            card.innerHTML = `
-                <h3>
-                    ${item.berat} Kg
-                </h3>
-
-                <p>
-                    ${item.jenis}
-                </p>
-
-                <p>
-                    ${item.tanggal}
-                </p>
-            `;
-
-            card.addEventListener(
-                "click",
-                () => {
-
-                    showDetail(
-                        item,
-                        index
-                    );
-
-                }
-            );
-
-            riwayatContainer.appendChild(
-                card
-            );
-
-        }
-    );
-
+        riwayatContainer.appendChild(card);
+    });
 }
 
 // =========================
 // DETAIL
 // =========================
 
-function showDetail(
-    data,
-    index
-) {
-
-    if (
-        !detailContainer
-    ) return;
+function showDetail(data, index) {
+    const detailContainer = document.getElementById("detailContainer");
+    if (!detailContainer) return;
 
     detailContainer.innerHTML = `
-
         <div class="detail-item">
-            <strong>Nama :</strong>
-            ${data.nama}
+            <strong>Nama :</strong> ${data.nama}
         </div>
-
         <div class="detail-item">
-            <strong>Jenis Sampah :</strong>
-            ${data.jenis}
+            <strong>Jenis Sampah :</strong> ${data.jenis}
         </div>
-
         <div class="detail-item">
-            <strong>Berat :</strong>
-            ${data.berat} Kg
+            <strong>Berat :</strong> ${data.berat} Kg
         </div>
-
         <div class="detail-item">
-            <strong>Tanggal :</strong>
-            ${data.tanggal}
+            <strong>Tanggal :</strong> ${data.tanggal}
         </div>
-
         <div class="detail-item">
-            <strong>Poin :</strong>
-            ${data.poin}
+            <strong>Poin :</strong> ${data.poin}
         </div>
-
-        <button
-            class="delete-riwayat"
-            onclick="hapusRiwayat(${index})"
-        >
+        <button class="delete-riwayat" id="btnHapusRiwayat">
             Hapus Riwayat
         </button>
-
     `;
 
-    if (
-        typeof goToDetail ===
-        "function"
-    ) {
-
-        goToDetail();
-
-    } else {
-
-        hideAllPages();
-
-        document
-            .getElementById(
-                "detailPage"
-            )
-            .classList.add(
-                "active"
-            );
-
+    const btnHapus = document.getElementById("btnHapusRiwayat");
+    if (btnHapus) {
+        btnHapus.addEventListener("click", () => {
+            hapusRiwayat(index);
+        });
     }
 
+    if (typeof goToDetail === "function") {
+        goToDetail();
+    } else {
+        hideAllPages();
+        const detailPage = document.getElementById("detailPage");
+        if (detailPage) detailPage.classList.add("active");
+    }
 }
 
 // =========================
 // HAPUS RIWAYAT
 // =========================
 
-function hapusRiwayat(
-    index
-) {
+function hapusRiwayat(index) {
+    if (!confirm("Yakin ingin menghapus riwayat ini?")) return;
 
-    const konfirmasi =
-        confirm(
-            "Yakin ingin menghapus riwayat ini?"
-        );
+    const deletedData = deleteRiwayat(index);
 
-    if (!konfirmasi) return;
-
-    const deletedData =
-        deleteRiwayat(
-            index
-        );
-
-    if (
-        !deletedData
-    ) {
-
-        alert(
-            "Data tidak ditemukan."
-        );
-
+    if (!deletedData) {
+        alert("Data tidak ditemukan.");
         return;
-
     }
 
-    reduceSaldo(
-        deletedData.poin
-    );
-
+    reduceSaldo(deletedData.poin);
     updateSaldo();
-
     renderRiwayat();
 
-    alert(
-        "Riwayat berhasil dihapus."
-    );
+    alert("Riwayat berhasil dihapus.");
 
-    if (
-        typeof goToRiwayat ===
-        "function"
-    ) {
-
+    if (typeof goToRiwayat === "function") {
         goToRiwayat();
-
     } else {
-
         hideAllPages();
-
-        document
-            .getElementById(
-                "riwayatPage"
-            )
-            .classList.add(
-                "active"
-            );
-
+        const riwayatPage = document.getElementById("riwayatPage");
+        if (riwayatPage) riwayatPage.classList.add("active");
     }
-
 }
 
 // =========================
-// REFRESH SAAT HALAMAN
-// DIBUKA
+// REFRESH SAAT HALAMAN DIBUKA
 // =========================
 
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-
-        renderRiwayat();
-
-    }
-);
+document.addEventListener("DOMContentLoaded", () => {
+    renderRiwayat();
+});
 
 // =========================
 // UTILITAS
 // =========================
 
 function getTotalPoinRiwayat() {
-
-    const riwayat =
-        getRiwayat();
-
-    let total = 0;
-
-    riwayat.forEach(
-        item => {
-
-            total +=
-                Number(
-                    item.poin
-                );
-
-        }
-    );
-
-    return total;
-
+    const riwayat = getRiwayat();
+    return riwayat.reduce((total, item) => total + Number(item.poin || 0), 0);
 }
 
 function getTotalBeratRiwayat() {
-
-    const riwayat =
-        getRiwayat();
-
-    let total = 0;
-
-    riwayat.forEach(
-        item => {
-
-            total +=
-                Number(
-                    item.berat
-                );
-
-        }
-    );
-
-    return total;
-
+    const riwayat = getRiwayat();
+    return riwayat.reduce((total, item) => total + Number(item.berat || 0), 0);
 }
 
 function getJumlahRiwayat() {
-
-    return getRiwayat()
-        .length;
-
+    return getRiwayat().length;
 }

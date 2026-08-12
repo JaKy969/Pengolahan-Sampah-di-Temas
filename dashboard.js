@@ -1,183 +1,111 @@
-// =========================
-// ELEMENT MENU
-// =========================
+document.addEventListener("DOMContentLoaded", () => {
 
-const openSetor =
-    document.getElementById("openSetor");
+    // =========================
+    // ELEMENT MENU
+    // =========================
+    const openSetor = document.getElementById("openSetor");
+    const openRiwayat = document.getElementById("openRiwayat");
+    const openSaldo = document.getElementById("openSaldo");
+    const quitSuccess = document.getElementById("quitSuccess");
+    const closeDetail = document.getElementById("closeDetail");
 
-const openRiwayat =
-    document.getElementById("openRiwayat");
+    // =========================
+    // HALAMAN
+    // =========================
+    const setorPage = document.getElementById("setorPage");
+    const riwayatPage = document.getElementById("riwayatPage");
+    const saldoPage = document.getElementById("saldoPage");
+    const dashboardPage = document.getElementById("dashboardPage");
 
-const openSaldo =
-    document.getElementById("openSaldo");
+    // =========================
+    // BUKA MENU
+    // =========================
+    if (openSetor) {
+        openSetor.addEventListener("click", () => {
+            showPage(setorPage);
+        });
+    }
 
-const quitSuccess =
-    document.getElementById("quitSuccess");
+    if (openRiwayat) {
+        openRiwayat.addEventListener("click", () => {
+            showPage(riwayatPage);
+            if (typeof renderRiwayat === "function") renderRiwayat();
+        });
+    }
 
-// =========================
-// HALAMAN
-// =========================
+    if (openSaldo) {
+        openSaldo.addEventListener("click", () => {
+            showPage(saldoPage);
+            if (typeof updateSaldo === "function") updateSaldo();
+        });
+    }
 
-const setorPage =
-    document.getElementById("setorPage");
+    // =========================
+    // TOMBOL KEMBALI
+    // =========================
+    const backButtons = document.querySelectorAll(".backBtn");
+    backButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            showPage(dashboardPage);
+        });
+    });
 
-const riwayatPage =
-    document.getElementById("riwayatPage");
+    // =========================
+    // DETAIL PAGE CLOSE
+    // =========================
+    if (closeDetail) {
+        closeDetail.addEventListener("click", () => {
+            showPage(riwayatPage);
+            if (typeof renderRiwayat === "function") renderRiwayat();
+        });
+    }
 
-const saldoPage =
-    document.getElementById("saldoPage");
-
-const successPage =
-    document.getElementById("successPage");
-
-const detailPage =
-    document.getElementById("detailPage");
-
-// dashboardPage sudah dibuat di auth.js
-
-// =========================
-// BUKA MENU
-// =========================
-
-openSetor.addEventListener("click", () => {
-
-    hideAllPages();
-    setorPage.classList.add("active");
-
-});
-
-openRiwayat.addEventListener("click", () => {
-
-    hideAllPages();
-    riwayatPage.classList.add("active");
-
-    if (typeof renderRiwayat === "function") {
-        renderRiwayat();
+    // =========================
+    // SUCCESS PAGE QUIT
+    // =========================
+    if (quitSuccess) {
+        quitSuccess.addEventListener("click", () => {
+            showPage(dashboardPage);
+        });
     }
 
 });
 
-openSaldo.addEventListener("click", () => {
-
-    hideAllPages();
-    saldoPage.classList.add("active");
-
-    if (typeof updateSaldo === "function") {
-        updateSaldo();
-    }
-
-});
-
 // =========================
-// TOMBOL KEMBALI
+// FUNGSI NAVIGASI GLOBAL
 // =========================
-
-const backButtons =
-    document.querySelectorAll(".backBtn");
-
-backButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        hideAllPages();
-
-        dashboardPage.classList.add("active");
-
-    });
-
-});
-
-// =========================
-// DETAIL PAGE
-// =========================
-
-const closeDetail =
-    document.getElementById("closeDetail");
-
-if (closeDetail) {
-
-    closeDetail.addEventListener("click", () => {
-
-        hideAllPages();
-
-        riwayatPage.classList.add("active");
-
-        if (typeof renderRiwayat === "function") {
-            renderRiwayat();
-        }
-
-    });
-
-}
-
-// =========================
-// SUCCESS PAGE
-// =========================
-
-quitSuccess.addEventListener("click", () => {
-
-    hideAllPages();
-
-    dashboardPage.classList.add("active");
-
-});
-
-// =========================
-// FUNGSI BANTU
-// =========================
-
 function goToDashboard() {
-
-    hideAllPages();
-
-    dashboardPage.classList.add("active");
-
+    const page = document.getElementById("dashboardPage");
+    if (page) showPage(page);
 }
 
 function goToSetor() {
-
-    hideAllPages();
-
-    setorPage.classList.add("active");
-
+    const page = document.getElementById("setorPage");
+    if (page) showPage(page);
 }
 
 function goToRiwayat() {
-
-    hideAllPages();
-
-    riwayatPage.classList.add("active");
-
-    if (typeof renderRiwayat === "function") {
-        renderRiwayat();
+    const page = document.getElementById("riwayatPage");
+    if (page) {
+        showPage(page);
+        if (typeof renderRiwayat === "function") renderRiwayat();
     }
-
 }
 
 function goToSaldo() {
-
-    hideAllPages();
-
-    saldoPage.classList.add("active");
-
-    if (typeof updateSaldo === "function") {
-        updateSaldo();
+    const page = document.getElementById("saldoPage");
+    if (page) {
+        showPage(page);
+        if (typeof updateSaldo === "function") updateSaldo();
     }
-
 }
 
 function goToSuccess() {
-
-    hideAllPages();
-
-    successPage.classList.add("active");
-
+    const page = document.getElementById("successPage");
+    if (page) showPage(page);
 }
 
 function goToDetail() {
-
-    hideAllPages();
-
-    detailPage.classList.add("active");
-
+    const page = document.getElementById("detailPage");
+    if (page) showPage(page);
 }

@@ -8,8 +8,7 @@
     <link rel="stylesheet" href="style.css">
 
     <!-- Font Awesome -->
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
@@ -20,18 +19,14 @@
 
     <!-- ================= LOGIN ================= -->
     <section id="loginPage" class="page active">
-
         <div class="auth-container">
             <h1>Pengolahan Sampah di Temas</h1>
             <h2>Login</h2>
 
             <input type="text" id="loginUsername" placeholder="Username">
-
             <input type="password" id="loginPassword" placeholder="Password">
 
-            <button id="loginBtn">
-                Login
-            </button>
+            <button id="loginBtn">Login</button>
 
             <p class="link-text">
                 Belum punya akun?
@@ -39,301 +34,161 @@
             </p>
 
             <p class="link-text">
-                <span id="goForgotPassword">
-                    Lupa Password?
-                </span>
+                <span id="goForgotPassword">Lupa Password?</span>
             </p>
-
         </div>
-
     </section>
 
     <!-- ================= SIGNUP ================= -->
     <section id="signupPage" class="page">
-
         <div class="auth-container">
-
             <h2>Sign Up</h2>
 
-            <input type="text"
-            id="signupUsername"
-            placeholder="Username">
+            <input type="text" id="signupUsername" placeholder="Username">
+            <input type="password" id="signupPassword" placeholder="Password">
+            <input type="password" id="signupConfirmPassword" placeholder="Konfirmasi Password">
 
-            <input type="password"
-            id="signupPassword"
-            placeholder="Password">
-
-            <input type="password"
-            id="signupConfirmPassword"
-            placeholder="Konfirmasi Password">
-
-            <button id="signupBtn">
-                Buat Akun
-            </button>
+            <button id="signupBtn">Buat Akun</button>
 
             <p class="link-text">
                 Sudah punya akun?
-                <span id="goLogin">
-                    Login
-                </span>
+                <span id="goLogin">Login</span>
             </p>
-
         </div>
-
     </section>
 
     <!-- ================= FORGOT PASSWORD ================= -->
     <section id="forgotPage" class="page">
-
         <div class="auth-container">
-
             <h2>Lupa Password</h2>
 
-            <input type="text"
-            id="forgotUsername"
-            placeholder="Masukkan Username">
+            <input type="text" id="forgotUsername" placeholder="Masukkan Username">
+            <input type="password" id="newPassword" placeholder="Password Baru">
 
-            <input type="password"
-            id="newPassword"
-            placeholder="Password Baru">
-
-            <button id="resetPasswordBtn">
-                Ganti Password
-            </button>
+            <button id="resetPasswordBtn">Ganti Password</button>
 
             <p class="link-text">
-                <span id="backToLogin">
-                    Kembali ke Login
-                </span>
+                <span id="backToLogin">Kembali ke Login</span>
             </p>
-
         </div>
-
     </section>
 
     <!-- ================= DASHBOARD ================= -->
     <section id="dashboardPage" class="page">
-
         <header class="topbar">
-
             <h1>Pengolahan Sampah di Temas</h1>
-
-            <button id="logoutBtn">
-                Logout
-            </button>
-
+            <button id="logoutBtn">Logout</button>
         </header>
 
         <div class="welcome-box">
-
             <h2>
                 Selamat Datang,
                 <span id="displayUsername"></span>
             </h2>
-
         </div>
 
         <div class="menu-container">
-
             <div class="menu-bubble" id="openSetor">
-
                 <i class="fa-solid fa-recycle"></i>
-
                 <h3>SETOR SAMPAH</h3>
-
             </div>
 
             <div class="menu-bubble" id="openRiwayat">
-
                 <i class="fa-solid fa-file-lines"></i>
-
                 <h3>RIWAYAT SETORAN</h3>
-
             </div>
 
             <div class="menu-bubble" id="openSaldo">
-
                 <i class="fa-solid fa-coins"></i>
-
                 <h3>SALDO POIN</h3>
-
             </div>
-
         </div>
-
     </section>
 
     <!-- ================= SETOR SAMPAH ================= -->
     <section id="setorPage" class="page">
-
         <div class="page-header">
-
             <h2>Setor Sampah</h2>
-
-            <button class="backBtn">
-                Kembali
-            </button>
-
+            <button class="backBtn">Kembali</button>
         </div>
 
         <div class="form-container">
+            <label for="namaSetor">Nama</label>
+            <input type="text" id="namaSetor">
 
-            <label>Nama</label>
+            <label for="jenisSampah">Jenis Sampah</label>
+            <select id="jenisSampah">
+                <option value="">Pilih Jenis Sampah</option>
+                <option value="Organik">Organik</option>
+                <option value="Anorganik">Anorganik</option>
+                <option value="B3">B3</option>
+                <option value="Residu">Residu</option>
+            </select>
 
-            <inputtype="text"id="namaSetor">
+            <label for="beratSampah">Berat Sampah (Kg)</label>
+            <input type="number" id="beratSampah" min="0" step="0.1" placeholder="Contoh: 1.5">
 
-            <label>Jenis Sampah</label>
-
-            <selectid="jenisSampah">
-
-                <option value="">
-                    Pilih Jenis Sampah
-                </option>
-
-                <option value="Organik">
-                    Organik
-                </option>
-
-                <option value="Anorganik">
-                    Anorganik
-                </option>
-
-                <option value="B3">
-                    B3
-                </option>
-
-                <option value="Residu">
-                    Residu
-                </option>
-
-            </selectid=>
-
-            <label>Berat Sampah (Kg)</label>
-
-            <input
-            type="number"
-            id="beratSampah"
-            min="0"
-            step="0.1"
-            placeholder="Contoh: 1.5">
-
-            <label>Tanggal Setor</label>
-
-            <inputtype="date"
-            id="tanggalSetor">
+            <label for="tanggalSetor">Tanggal Setor</label>
+            <input type="date" id="tanggalSetor">
 
             <div class="button-group">
-
-                <button id="saveSetoran">
-                    Save
-                </button>
-
-                <button id="deleteForm">
-                    Delete
-                </button>
-
+                <button id="saveSetoran">Save</button>
+                <button id="deleteForm">Delete</button>
             </div>
-
         </div>
-
     </section>
 
     <!-- ================= SUCCESS ================= -->
     <section id="successPage" class="page">
-
         <div class="success-box">
-
-            <div class="checkmark">
-                ✓
-            </div>
-
+            <div class="checkmark">✓</div>
             <h1>SUCCESS</h1>
-
-            <p>
-                Data setoran berhasil disimpan
-            </p>
-
-            <button id="quitSuccess">
-                Quit
-            </button>
-
+            <p>Data setoran berhasil disimpan</p>
+            <button id="quitSuccess">Quit</button>
         </div>
-
     </section>
 
     <!-- ================= RIWAYAT ================= -->
     <section id="riwayatPage" class="page">
-
         <div class="page-header">
-
             <h2>Riwayat Setoran</h2>
-
-            <button class="backBtn">
-                Kembali
-            </button>
-
+            <button class="backBtn">Kembali</button>
         </div>
 
         <div id="riwayatContainer">
-
             <!-- Card Riwayat akan muncul dari JS -->
-
         </div>
-
     </section>
 
     <!-- ================= DETAIL ================= -->
     <section id="detailPage" class="page">
-
         <div class="page-header">
-
             <h2>Detail Setoran</h2>
-
-            <button id="closeDetail">
-                Kembali
-            </button>
-
+            <button id="closeDetail">Kembali</button>
         </div>
 
-        <div id="detailContainer">
-
-        </div>
-
+        <div id="detailContainer"></div>
     </section>
 
     <!-- ================= SALDO ================= -->
     <section id="saldoPage" class="page">
-
         <div class="page-header">
-
             <h2>Saldo Poin</h2>
-
-            <button class="backBtn">
-                Kembali
-            </button>
-
+            <button class="backBtn">Kembali</button>
         </div>
 
         <div class="saldo-box">
-
             <i class="fa-solid fa-coins"></i>
-
-            <h1 id="saldoDisplay">
-                0
-            </h1>
-
+            <h1 id="saldoDisplay">0</h1>
             <p>Total Poin</p>
-
         </div>
-
     </section>
 
-    <!-- JS -->
+    <!-- JS (Diurutkan berdasarkan ketergantungan script) -->
     <script src="storage.js"></script>
     <script src="auth.js"></script>
     <script src="dashboard.js"></script>
     <script src="setor.js"></script>
     <script src="riwayat.js"></script>
-
 </body>
 </html>

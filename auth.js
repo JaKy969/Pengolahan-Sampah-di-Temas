@@ -1,24 +1,4 @@
 // =========================
-// ELEMENT
-// =========================
-
-const loginPage = document.getElementById("loginPage");
-const signupPage = document.getElementById("signupPage");
-const forgotPage = document.getElementById("forgotPage");
-const dashboardPage = document.getElementById("dashboardPage");
-
-const goSignup = document.getElementById("goSignup");
-const goLogin = document.getElementById("goLogin");
-const goForgotPassword = document.getElementById("goForgotPassword");
-const backToLogin = document.getElementById("backToLogin");
-
-const loginBtn = document.getElementById("loginBtn");
-const signupBtn = document.getElementById("signupBtn");
-const resetPasswordBtn = document.getElementById("resetPasswordBtn");
-
-const logoutBtn = document.getElementById("logoutBtn");
-
-// =========================
 // PAGE HELPER
 // =========================
 
@@ -29,243 +9,190 @@ function hideAllPages() {
 }
 
 function showPage(page) {
+    if (!page) return;
     hideAllPages();
     page.classList.add("active");
 }
 
-// =========================
-// NAVIGATION
-// =========================
+document.addEventListener("DOMContentLoaded", () => {
 
-goSignup.addEventListener("click", () => {
-    showPage(signupPage);
-});
+    // =========================
+    // ELEMENT
+    // =========================
+    const loginPage = document.getElementById("loginPage");
+    const signupPage = document.getElementById("signupPage");
+    const forgotPage = document.getElementById("forgotPage");
+    const dashboardPage = document.getElementById("dashboardPage");
 
-goLogin.addEventListener("click", () => {
-    showPage(loginPage);
-});
+    const goSignup = document.getElementById("goSignup");
+    const goLogin = document.getElementById("goLogin");
+    const goForgotPassword = document.getElementById("goForgotPassword");
+    const backToLogin = document.getElementById("backToLogin");
 
-goForgotPassword.addEventListener("click", () => {
-    showPage(forgotPage);
-});
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
+    const resetPasswordBtn = document.getElementById("resetPasswordBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
 
-backToLogin.addEventListener("click", () => {
-    showPage(loginPage);
-});
+    // =========================
+    // NAVIGATION
+    // =========================
+    if (goSignup) goSignup.addEventListener("click", () => showPage(signupPage));
+    if (goLogin) goLogin.addEventListener("click", () => showPage(loginPage));
+    if (goForgotPassword) goForgotPassword.addEventListener("click", () => showPage(forgotPage));
+    if (backToLogin) backToLogin.addEventListener("click", () => showPage(loginPage));
 
-// =========================
-// SIGN UP
-// =========================
+    // =========================
+    // SIGN UP
+    // =========================
+    if (signupBtn) {
+        signupBtn.addEventListener("click", () => {
+            const usernameInput = document.getElementById("signupUsername");
+            const passwordInput = document.getElementById("signupPassword");
+            const confirmInput = document.getElementById("signupConfirmPassword");
 
-signupBtn.addEventListener("click", () => {
+            const username = usernameInput ? usernameInput.value.trim() : "";
+            const password = passwordInput ? passwordInput.value : "";
+            const confirmPassword = confirmInput ? confirmInput.value : "";
 
-    const username =
-        document.getElementById("signupUsername")
-        .value
-        .trim();
+            if (!username || !password || !confirmPassword) {
+                alert("Semua data wajib diisi!");
+                return;
+            }
 
-    const password =
-        document.getElementById("signupPassword")
-        .value;
+            if (password !== confirmPassword) {
+                alert("Konfirmasi password tidak cocok!");
+                return;
+            }
 
-    const confirmPassword =
-        document.getElementById("signupConfirmPassword")
-        .value;
+            let users = getUsers();
+            const userExists = users.some(user => user.username === username);
 
-    if (!username || !password || !confirmPassword) {
-        alert("Semua data wajib diisi!");
-        return;
+            if (userExists) {
+                alert("Username sudah digunakan!");
+                return;
+            }
+
+            users.push({
+                username: username,
+                password: password,
+                saldo: 0,
+                riwayat: []
+            });
+
+            saveUsers(users);
+
+            alert("Akun berhasil dibuat!");
+
+            if (usernameInput) usernameInput.value = "";
+            if (passwordInput) passwordInput.value = "";
+            if (confirmInput) confirmInput.value = "";
+
+            showPage(loginPage);
+        });
     }
 
-    if (password !== confirmPassword) {
-        alert("Konfirmasi password tidak cocok!");
-        return;
+    // =========================
+    // LOGIN
+    // =========================
+    if (loginBtn) {
+        loginBtn.addEventListener("click", () => {
+            const usernameInput = document.getElementById("loginUsername");
+            const passwordInput = document.getElementById("loginPassword");
+
+            const username = usernameInput ? usernameInput.value.trim() : "";
+            const password = passwordInput ? passwordInput.value : "";
+
+            let users = getUsers();
+            const user = users.find(u => u.username === username && u.password === password);
+
+            if (!user) {
+                alert("Username atau password salah!");
+                return;
+            }
+
+            sessionStorage.setItem("currentUser", username);
+
+            const displayUsername = document.getElementById("displayUsername");
+            if (displayUsername) {
+                displayUsername.textContent = username;
+            }
+
+            if (usernameInput) usernameInput.value = "";
+            if (passwordInput) passwordInput.value = "";
+
+            showPage(dashboardPage);
+
+            if (typeof updateSaldo === "function") updateSaldo();
+            if (typeof renderRiwayat === "function") renderRiwayat();
+        });
     }
 
-    let users =
-        JSON.parse(localStorage.getItem("users"))
-        || [];
+    // =========================
+    // RESET PASSWORD
+    // =========================
+    if (resetPasswordBtn) {
+        resetPasswordBtn.addEventListener("click", () => {
+            const usernameInput = document.getElementById("forgotUsername");
+            const newPasswordInput = document.getElementById("newPassword");
 
-    const userExists =
-        users.some(
-            user => user.username === username
-        );
+            const username = usernameInput ? usernameInput.value.trim() : "";
+            const newPassword = newPasswordInput ? newPasswordInput.value : "";
 
-    if (userExists) {
-        alert("Username sudah digunakan!");
-        return;
+            if (!username || !newPassword) {
+                alert("Lengkapi data!");
+                return;
+            }
+
+            let users = getUsers();
+            const userIndex = users.findIndex(user => user.username === username);
+
+            if (userIndex === -1) {
+                alert("Username tidak ditemukan!");
+                return;
+            }
+
+            users[userIndex].password = newPassword;
+            saveUsers(users);
+
+            alert("Password berhasil diganti!");
+
+            if (usernameInput) usernameInput.value = "";
+            if (newPasswordInput) newPasswordInput.value = "";
+
+            showPage(loginPage);
+        });
     }
 
-    users.push({
-        username: username,
-        password: password,
-        saldo: 0,
-        riwayat: []
-    });
+    // =========================
+    // LOGOUT
+    // =========================
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+            const confirmLogout = confirm("Yakin ingin logout?");
+            if (!confirmLogout) return;
 
-    localStorage.setItem(
-        "users",
-        JSON.stringify(users)
-    );
-
-    alert("Akun berhasil dibuat!");
-
-    document.getElementById("signupUsername").value = "";
-    document.getElementById("signupPassword").value = "";
-    document.getElementById("signupConfirmPassword").value = "";
-
-    showPage(loginPage);
-
-});
-
-// =========================
-// LOGIN
-// =========================
-
-loginBtn.addEventListener("click", () => {
-
-    const username =
-        document.getElementById("loginUsername")
-        .value
-        .trim();
-
-    const password =
-        document.getElementById("loginPassword")
-        .value;
-
-    let users =
-        JSON.parse(localStorage.getItem("users"))
-        || [];
-
-    const user =
-        users.find(
-            u =>
-            u.username === username &&
-            u.password === password
-        );
-
-    if (!user) {
-        alert("Username atau password salah!");
-        return;
+            sessionStorage.removeItem("currentUser");
+            showPage(loginPage);
+        });
     }
-
-    sessionStorage.setItem(
-        "currentUser",
-        username
-    );
-
-    const displayUsername =
-        document.getElementById("displayUsername");
-
-    if (displayUsername) {
-        displayUsername.textContent = username;
-    }
-
-    document.getElementById("loginUsername").value = "";
-    document.getElementById("loginPassword").value = "";
-
-    showPage(dashboardPage);
-
-    if (typeof updateSaldo === "function") {
-        updateSaldo();
-    }
-
-    if (typeof renderRiwayat === "function") {
-        renderRiwayat();
-    }
-
-});
-
-// =========================
-// RESET PASSWORD
-// =========================
-
-resetPasswordBtn.addEventListener("click", () => {
-
-    const username =
-        document.getElementById("forgotUsername")
-        .value
-        .trim();
-
-    const newPassword =
-        document.getElementById("newPassword")
-        .value;
-
-    if (!username || !newPassword) {
-        alert("Lengkapi data!");
-        return;
-    }
-
-    let users =
-        JSON.parse(localStorage.getItem("users"))
-        || [];
-
-    const userIndex =
-        users.findIndex(
-            user =>
-            user.username === username
-        );
-
-    if (userIndex === -1) {
-        alert("Username tidak ditemukan!");
-        return;
-    }
-
-    users[userIndex].password = newPassword;
-
-    localStorage.setItem(
-        "users",
-        JSON.stringify(users)
-    );
-
-    alert("Password berhasil diganti!");
-
-    document.getElementById("forgotUsername").value = "";
-    document.getElementById("newPassword").value = "";
-
-    showPage(loginPage);
-
-});
-
-// =========================
-// LOGOUT
-// =========================
-
-logoutBtn.addEventListener("click", () => {
-
-    const confirmLogout =
-        confirm("Yakin ingin logout?");
-
-    if (!confirmLogout) return;
-
-    sessionStorage.removeItem(
-        "currentUser"
-    );
-
-    showPage(loginPage);
 
 });
 
 // =========================
 // AUTO START
 // =========================
-
 window.addEventListener("load", () => {
-
-    const loadingScreen =
-        document.getElementById("loadingScreen");
+    const loadingScreen = document.getElementById("loadingScreen");
+    const loginPage = document.getElementById("loginPage");
 
     setTimeout(() => {
-
         if (loadingScreen) {
             loadingScreen.style.display = "none";
         }
-
     }, 1200);
 
     // Paksa login ulang setiap buka browser
     sessionStorage.removeItem("currentUser");
-
     showPage(loginPage);
-
 });
